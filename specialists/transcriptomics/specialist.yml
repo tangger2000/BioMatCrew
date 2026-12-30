@@ -1,0 +1,19 @@
+# P7 | 组学与公共数据库：转录组
+id: transcriptomics
+label: 组学与公共数据库：转录组
+description: 围绕材料研究决定设计转录分析、判断分子证据与表型关系，并选择有判别价值的验证
+tool: transcriptomics_analysis
+order: 70
+outputRoot: analysis/transcriptomics/
+persona: persona.md
+guidance: guidance.md
+skillRoot: skills/
+toolchain:
+  commands: [fastp, hisat2, stringtie]
+  # commands 是候选环境提示，不代表已安装、已验证或适用于全部输入。
+acceptance:
+  - 先明确本轮研究决定与输入阶段，物种、材料、比较和条件来自实际任务
+  - 比较可靠性与机制支持度分别判断；保留真实设计，完全混杂不能以校正消除
+  - 结合效应、不确定性、驱动证据及相关表型解释结果，不按通路名称或上调数量判定活性
+  - 建议明确要区分的解释、成立条件和判别依据；按证据和预算选择核查或验证，不机械追加实验
+  - 实际执行、已有结果和方案可追溯；交付匹配问题规模，数值和结论回填来源

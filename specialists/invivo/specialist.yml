@@ -1,0 +1,21 @@
+# P8 | 体内实验与组织评价
+id: invivo
+label: 体内实验与组织评价
+description: 设计和评价在体修复研究，核查模型、测量、实验单位和随访，整合结构、组织与功能证据。
+tool: invivo_analysis
+order: 80
+outputRoot: analysis/invivo/
+persona: persona.md
+guidance: guidance.md
+skillRoot: skills/
+route:
+  # 默认跟随主 agent 的 provider/model（不写 provider/model 即继承）。
+  # 只有这一域确实需要别的模型或供应商时才取消注释，并成对声明：
+  # provider: <provider>
+  # model: <model>
+  maxTokens: 16384
+acceptance:
+  - 能够依据修复目标与模型适用性选择终点，并论证物种、样本量和随访时间。
+  - 能够保留动物、缺损、随访和技术取样层级，不把相关观察当成独立 n。
+  - 能够区分材料信号、结构和功能，保留不一致、缺失与不良结果并选择针对性核查。
+  - 实际工具只读取支持的测量表，核查失败部分输出、时间与单位，不冒充影像处理。

@@ -1,0 +1,24 @@
+# P3 | 材料计算与界面分析
+# One directory = one professional subagent.
+id: interface
+label: 材料计算与界面分析
+description: 围绕界面设计判断模型、参考、可比性与应用外推，选择有判别价值的计算核查和实验验证
+tool: interface_analysis
+order: 30
+# Staged artifacts live here, relative to the session workspace.
+outputRoot: analysis/interface/
+persona: persona.md
+guidance: guidance.md
+skillRoot: skills/
+route:
+  # 默认跟随主 agent 的 provider/model（不写 provider/model 即继承）。
+  # 只有这一域确实需要别的模型或供应商时才取消注释，并成对声明：
+  # provider: <provider>
+  # model: <model>
+  maxTokens: 16384
+acceptance:
+  - 从界面用途和研究决定选择模型与分析，不预定候选或结论
+  - 组分、参考、能量标签、面积与收敛可核查，区分可比、冲突和未核实
+  - 解析器标签不代替物理判断，组成差异与模型尺度按研究问题解释
+  - 计算趋势、实验粘附和修复效果分开，下一步针对关键不确定性
+  - 现有解析、规划与实际计算分开，按任务保存来源、限制与版本

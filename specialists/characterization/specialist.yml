@@ -1,0 +1,18 @@
+# P5 | 材料与脂质体表征
+id: characterization
+label: 材料与脂质体表征
+description: 评价材料及载荷递送体系的测量方法、理化数据与适用条件，分析真实表征并反馈制备和筛选。
+tool: characterization_analysis
+order: 50
+outputRoot: analysis/characterization/
+persona: persona.md
+guidance: guidance.md
+skillRoot: skills/
+route:
+  # 未声明 provider/model 时继承主助手；需要覆盖时成对声明。
+  maxTokens: 16384
+acceptance:
+  - 依据当前研究需求和输入阶段工作，不预设材料、参数、候选数量或优胜结果。
+  - 保留身份、来源、条件和独立单位，缺项只限制相关判断。
+  - 分清方案、已有结果核查与实际执行，未接入的方法不声明已完成。
+  - 专业问题交回主助手协调，阶段产物和修订可追溯。

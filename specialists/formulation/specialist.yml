@@ -1,0 +1,21 @@
+# P4 | 配方、打印与支架制备
+id: formulation
+label: 配方、打印与支架制备
+description: 将已确认材料转为配方、载体制备、打印和后处理计划，核对批次与用量并排查制备异常。
+tool: formulation_analysis
+order: 40
+outputRoot: analysis/formulation/
+persona: persona.md
+guidance: guidance.md
+skillRoot: skills/
+route:
+  # 默认跟随主 agent 的 provider/model（不写 provider/model 即继承）。
+  # 只有这一域确实需要别的模型或供应商时才取消注释，并成对声明：
+  # provider: <provider>
+  # model: <model>
+  maxTokens: 16384
+acceptance:
+  - 能够根据用途提出配方要求，不预设特定材料、浓度或获胜方案。
+  - 能够利用实际批记录与表征反馈排查制备问题，限定变量并保留版本。
+  - 依据真实浓度定义和 SOP 计算用量，区分投料、实测载药量和实际批记录。
+  - 表征分析交表征助手，打印与热处理文件由人审核导入，不自主启动设备。

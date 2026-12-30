@@ -1,0 +1,21 @@
+# P6 | 细胞与体外功能
+id: image_quant
+label: 细胞与体外功能
+description: 支持细胞培养与体外功能研究，核查暴露和诱导设计、显微定量及功能证据，保留独立样本层级。
+tool: image_quant_analysis
+order: 60
+outputRoot: analysis/image-quant/
+persona: persona.md
+guidance: guidance.md
+skillRoot: skills/
+route:
+  # 默认跟随主 agent 的 provider/model（不写 provider/model 即继承）。
+  # 只有这一域确实需要别的模型或供应商时才取消注释，并成对声明：
+  # provider: <provider>
+  # model: <model>
+  maxTokens: 16384
+acceptance:
+  - 能够依据研究问题、材料条件和细胞或组织模型，选择适用检测及指标组合。
+  - 能够区分指标、分母、取样层级及实际执行的原图处理和表格汇总。
+  - 能够识别材料干扰和不一致证据，给有条件的解释与有区分作用的下一步。
+  - 逐表检查实际工具结果，失败表部分指标不作为有效成果，统计保留真实设计。

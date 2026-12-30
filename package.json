@@ -1,0 +1,84 @@
+{
+  "name": "dsh-osteochondral-repair",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "BioMatCrew: osteochondral repair materials research plugin for DeepSeek Harness with one coordinating agent, eight domain specialists, quantitative decision auditing, and shared research skills",
+  "license": "Apache-2.0",
+  "author": "tangger2000",
+  "homepage": "https://github.com/tangger2000/BioMatCrew#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tangger2000/BioMatCrew.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tangger2000/BioMatCrew/issues"
+  },
+  "keywords": [
+    "biomatcrew",
+    "dsh-plugin",
+    "deepseek-harness",
+    "osteochondral",
+    "biomaterials",
+    "tissue-engineering",
+    "research-agent"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.2.1-rc.5 <0.3.0"
+  },
+  "exports": {
+    ".": "./src/kit/client-half.mjs",
+    "./resources": "./src/kit/resources.mjs",
+    "./toolkit": "./src/kit/toolkit.mjs",
+    "./decision-audit": "./src/kit/decision-audit.mjs",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/kit/client-half.mjs",
+    "src/kit/resources.mjs",
+    "src/kit/toolkit.mjs",
+    "src/kit/decision-audit.mjs",
+    "lib",
+    "presets",
+    "specialists",
+    "skills",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "QUICKSTART.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "dsh-better-sidebar"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build-preset-patch.mjs",
+    "check": "node scripts/build-preset-patch.mjs --check && node scripts/check-license.mjs",
+    "test:skills": "node tests/decision-audit.mjs && node tests/statistics-skill.mjs && node tests/interface-skill.mjs && node tests/formulation-skill.mjs && node tests/quant-skills.mjs && node tests/omics-qc.mjs",
+    "test:client": "node tests/client-bundle.mjs && node tests/client-rc2.mjs && node tests/client-rc5.mjs && node tests/license.mjs",
+    "test:integration": "node tests/native.mjs",
+    "test": "npm run check && npm run test:skills && npm run test:client && npm run test:integration",
+    "prepublishOnly": "npm run check"
+  },
+  "dependencies": {
+    "yaml": "^2.8.0",
+    "dsh-better-sidebar": "0.28.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh": "0.2.1-rc.5"
+  }
+}

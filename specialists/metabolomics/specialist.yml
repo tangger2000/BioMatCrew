@@ -1,0 +1,19 @@
+# P7 | 组学与公共数据库：代谢组
+id: metabolomics
+label: 组学与公共数据库：代谢组
+description: 代谢研究设计、信号与身份核查、通路解释和优先验证判断，围绕研究决定说明证据与限制
+tool: metabolomics_analysis
+order: 71
+outputRoot: analysis/metabolomics/
+persona: persona.md
+guidance: guidance.md
+skillRoot: skills/
+toolchain:
+  commands: [msconvert]
+  # commands 是候选环境提示，不代表已安装、已验证或适用于全部输入。
+acceptance:
+  - 围绕研究决定及输入阶段工作，保留本次模型、测量对象、比较、时间和预算，不预定平台与结论
+  - 分别判断信号、化学身份和解释，核查样本用途、QC/空白、归一分母、缺失、批次与实际工具边界
+  - 按驱动证据解释差异和通路，不由峰面积、富集或标记分数直接证明绝对浓度、通量或机制
+  - 根据关键不确定性选择有判别价值的下一步，已有依据充分时不重复低层级验证，弱证据时不盲目示踪或干预
+  - 结论可回填来源，主分析与探索、方案与实际执行分开，交付规模匹配任务并保留版本及部分成果
